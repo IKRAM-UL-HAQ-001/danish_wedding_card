@@ -57,12 +57,52 @@
     width: min(330px, 78%); aspect-ratio: 800 / 179; color: var(--brown);
     -webkit-mask: url(assets/bismillah-a.png) no-repeat center / 100% 100%; mask: url(assets/bismillah-a.png) no-repeat center / 100% 100%;
   }
-  .scene-main { position: relative; width: min(250px, 60%); margin: 6px auto 0; padding-top: 4px; }
-  .scene-main::before { content: ""; position: absolute; left: 50%; top: 16%; width: 112%; aspect-ratio: 1; translate: -50% 0;
-    border-radius: 50%; background: radial-gradient(circle, #fffaf8 0 55%, #fbe3e1 100%);
-    border: 1.5px solid var(--maroon); box-shadow: 0 0 0 5px rgba(255,255,255,.55), 0 0 0 6.5px rgba(184,138,62,.45), 0 14px 30px rgba(162,71,90,.14); }
-  .scene-main img { position: relative; display: block; width: 74%; margin: 0 auto; filter: drop-shadow(0 10px 10px rgba(90, 30, 40, .18)); }
-  body.opened .scene-main { animation: rise 1.1s cubic-bezier(.2,.7,.2,1) .5s forwards, bob 4s ease-in-out 2s infinite; }
+  .scene-main { position: relative; width: min(340px, 88%); aspect-ratio: 320 / 360; margin: 8px auto 0; }
+  .scene-main .sm-arch { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .scene-main .sm-couple { position: absolute; left: 11%; bottom: 0; height: 80%; width: auto; filter: drop-shadow(0 10px 10px rgba(90, 30, 40, .18)); }
+  .sm-board { position: absolute; right: 10%; bottom: 0; width: 25%; height: 44%; }
+  .sm-card { position: relative; z-index: 1; padding: 9% 6% 10%; border-radius: 40px 40px 6px 6px; text-align: center;
+    background: linear-gradient(#fffaf7, #fdeeea); border: 1.5px solid var(--maroon); box-shadow: inset 0 0 0 3px #fffaf7, inset 0 0 0 4px rgba(184,138,62,.5), 0 6px 12px rgba(162,71,90,.15); }
+  .sm-card span { display: block; font-size: clamp(9px, 2.6vw, 12px); color: var(--brown); line-height: 2; }
+  .sm-card b { display: block; font: 400 clamp(17px, 5vw, 23px)/1 "Great Vibes", cursive; color: var(--brown); }
+  .sm-card small { display: block; margin-top: 4px; font: 600 clamp(6px, 1.8vw, 8px)/1 "Montserrat", sans-serif; letter-spacing: .25em; color: var(--maroon); }
+  .sm-board i { position: absolute; top: 34%; bottom: 0; width: 3px; border-radius: 2px; background: linear-gradient(#c99d52, #9b7130); }
+  .sm-board i:nth-of-type(1) { left: 26%; rotate: 8deg; transform-origin: top; }
+  .sm-board i:nth-of-type(2) { right: 26%; rotate: -8deg; transform-origin: top; }
+
+  body.opened .scene-main { animation: rise .6s ease .3s forwards; }
+  /* Welcome animation: arch blooms, couple steps forward and greets, board swings in */
+  .scene-main .sm-arch, .scene-main .sm-couple, .sm-board { opacity: 0; }
+  body.opened .scene-main .sm-arch { transform-origin: 50% 100%; animation: bloom 1.3s cubic-bezier(.2,.8,.2,1) .4s forwards; }
+  body.opened .scene-main .sm-couple { transform-origin: 50% 100%;
+    animation: stepIn 1.2s cubic-bezier(.2,.8,.2,1) 1s forwards, greet 4.2s ease-in-out 2.6s infinite; }
+  body.opened .sm-board { transform-origin: 50% 0; animation: swingIn 1.4s cubic-bezier(.3,1.4,.4,1) 1.9s forwards; }
+  body.opened .sm-card b { animation: glow 2.6s ease-in-out 3.4s infinite; }
+  .sm-card::before, .sm-card::after { content: "✦"; position: absolute; color: var(--maroon); font-size: 11px; opacity: 0; }
+  .sm-card::before { left: -8px; top: -6px; }
+  .sm-card::after { right: -7px; top: 34%; font-size: 8px; }
+  body.opened .sm-card::before { animation: twinkle 2.2s ease-in-out 3.2s infinite; }
+  body.opened .sm-card::after { animation: twinkle 2.2s ease-in-out 4.3s infinite; }
+
+  /* ---------- Speech bubbles: the couple invites the guests ---------- */
+  .sm-bubble { position: absolute; z-index: 3; top: 15%; max-width: 50%; margin: 0; padding: 8px 12px;
+    background: #fff; border: 1.5px solid var(--maroon); border-radius: 16px; box-shadow: 0 6px 16px rgba(162,71,90,.18);
+    font: italic 600 clamp(11px, 3.3vw, 14px)/1.35 "Cormorant Garamond", serif; color: var(--brown); text-align: center;
+    opacity: 0; transform: scale(.6); transition: opacity .35s ease, transform .35s cubic-bezier(.3,1.5,.5,1); min-height: 1.35em; }
+  .sm-bubble.show { opacity: 1; transform: scale(1); }
+  .sm-bubble.groom { right: 3%; left: auto; transform-origin: 15% 100%; }
+  .sm-bubble.bride { left: 3%; right: auto; transform-origin: 85% 100%; }
+  .sm-bubble::after { content: ""; position: absolute; bottom: -7px; width: 12px; height: 12px; background: #fff;
+    border-right: 1.5px solid var(--maroon); border-bottom: 1.5px solid var(--maroon); }
+  .sm-bubble.groom::after { left: 22%; rotate: 45deg; }
+  .sm-bubble.bride::after { right: 22%; rotate: 45deg; }
+  .sm-bubble .ur { font-style: normal; font-size: 1.05em; line-height: 1.9; }
+  @keyframes bloom { from { opacity: 0; transform: scale(.55); } to { opacity: 1; transform: scale(1); } }
+  @keyframes stepIn { from { opacity: 0; transform: translateY(26px) scale(.9); } to { opacity: 1; transform: none; } }
+  @keyframes greet { 0%, 55%, 100% { transform: rotate(0); } 18% { transform: rotate(-1.6deg) translateY(1px); } 36% { transform: rotate(1.1deg); } }
+  @keyframes swingIn { 0% { opacity: 0; transform: rotate(-24deg) translateY(-14px); } 35% { opacity: 1; } 100% { opacity: 1; transform: rotate(0); } }
+  @keyframes glow { 0%, 100% { text-shadow: none; } 50% { text-shadow: 0 0 10px rgba(212,165,74,.85); } }
+  @keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.4); } 50% { opacity: 1; transform: scale(1.2); } }
   .kicker { font-family: "Cormorant Garamond", serif; text-transform: uppercase; letter-spacing: .34em;
             font-size: clamp(12px, 1.8vw, 15px); color: var(--gold); margin-top: 34px; }
   .couple { font-family: "Great Vibes", cursive; font-weight: 400; color: var(--brown);
@@ -166,7 +206,7 @@
   .card::after { content: ""; position: absolute; inset: 7px; border: 1px solid var(--c); opacity: .3; border-radius: inherit; pointer-events: none; }
   .card.mehndi { --c: #5f7d2a; --c2: #e0ae35; --soft: #fbf0cb; }
   .card.barat  { --c: #a4243d; --c2: #c9973f; --soft: #fbdfe0; }
-  .card.walima { --c: #6e5fa3; --c2: #b9a7dd; --soft: #ece5f8; }
+  .card.walima { --c: #9a6f1e; --c2: #d8b25c; --soft: #fbf0d6; }
   .card > * { position: relative; z-index: 1; }
   .card .art { width: 84px; height: 84px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center;
                background: #fff; border: 2px solid var(--c2); box-shadow: 0 0 0 5px var(--soft), 0 0 0 6px var(--c2); }
@@ -206,6 +246,8 @@
     background: linear-gradient(105deg, var(--brown) 0%, var(--brown) 40%, #f6dc9a 48%, #fff4d6 50%, #f6dc9a 52%, var(--brown) 60%, var(--brown) 100%);
     background-size: 300% 100%; background-position: 100% 0;
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+    /* room for the swashes of the script "D" and "Z", which reach outside the letter box */
+    padding: .12em .4em; margin: -.12em -.4em;
   }
   .shimmer { animation: shimmer 4.5s ease-in-out infinite; }
   .couple .nm { text-shadow: none; filter: drop-shadow(0 2px 0 rgba(255,255,255,.7));
@@ -343,7 +385,7 @@
   .easel i:nth-child(3) { left: 50%; translate: -50% 0; height: 60px; opacity: .55; }
   .reveal { opacity: 0; translate: 0 24px; transition: opacity .9s ease, translate .9s ease; }
   .reveal.in { opacity: 1; translate: 0 0; }
-  @media (prefers-reduced-motion: reduce) { .reveal, .rise { opacity: 1; translate: none; animation: none; } .dove, .spark, .scroll-hint::after, .mandala, .shimmer, .env-seal { animation: none; } .couple .nm, body.opened .scene-main { animation: none; opacity: 1; translate: none; } }
+  @media (prefers-reduced-motion: reduce) { .reveal, .rise { opacity: 1; translate: none; animation: none; } .dove, .spark, .scroll-hint::after, .mandala, .shimmer, .env-seal { animation: none; } .couple .nm, body.opened .scene-main, body.opened .scene-main .sm-arch, body.opened .scene-main .sm-couple, body.opened .sm-board { animation: none; opacity: 1; translate: none; transform: none; } }
 
   @media (max-width: 1000px) {
     .peacock { width: 190px; right: -60px; }
@@ -355,7 +397,7 @@
     .map { height: 260px; }
     .countdown { padding: 18px 14px 12px; margin-top: 50px; }
     .card .name { font-size: 46px; }
-    .scene-main { width: 58%; }
+    .scene-main { width: 92%; }
     .vine { width: 90px; }
     .message p br { display: none; }
     .hero { min-height: 700px; min-height: max(100svh, 700px); padding: 104px 16px 80px; }
@@ -437,7 +479,15 @@
     <div class="hero-inner">
       <span class="mask bismillah rise" style="animation-delay:.2s" role="img" aria-label="Bismillah ir-Rahman ir-Rahim"></span>
       <p class="ur hero-ur rise" style="animation-delay:.4s">دعوتِ شادی</p>
-      <div class="scene-main rise" style="animation-delay:.5s"><img src="assets/couple-barat.png?v=4" alt="Illustration of the bride and groom"></div>
+      <div class="scene-main rise" style="animation-delay:.5s">
+        <img class="sm-arch" src="assets/floral-arch.svg?v=1" alt="" aria-hidden="true">
+        <img class="sm-couple" src="assets/couple-barat.png?v=4" alt="The bride and groom welcoming their guests">
+        <p class="sm-bubble" id="bubble" aria-live="polite"></p>
+        <div class="sm-board" aria-hidden="true">
+          <div class="sm-card"><span class="ur">خوش آمدید</span><b>Welcome</b><small>D &amp; Z</small></div>
+          <i></i><i></i>
+        </div>
+      </div>
       <p class="kicker rise" style="animation-delay:.6s">Together with their families</p>
       <h1 class="couple">
         <span class="nm rise" style="animation-delay:.9s">Danish</span>
@@ -527,7 +577,7 @@
     <h2 class="script">The Celebrations</h2>
     <div class="events">
       <article class="card mehndi">
-        <img class="scene" src="assets/couple-mehndi.png?v=4" alt="Cartoon of the couple at the Mehndi" loading="lazy">
+        <img class="scene" src="assets/couple-mehndi-green-pk.png?v=6" alt="Cartoon of the couple at the Mehndi" loading="lazy">
         <h3 class="name">Mehndi</h3>
         <p class="ur">مہندی</p>
         <p class="when">Saturday, 9 January</p>
@@ -543,7 +593,7 @@
         <p class="where">Crystal Grand Marquee<br>Bahawalpur</p>
       </article>
       <article class="card walima">
-        <img class="scene" src="assets/couple-walima.png?v=4" alt="Cartoon of the couple at the Walima" loading="lazy">
+        <img class="scene" src="assets/couple-walima-gold-pk.png?v=6" alt="Cartoon of the couple at the Walima" loading="lazy">
         <h3 class="name">Walima</h3>
         <p class="ur">ولیمہ</p>
         <p class="when">Tuesday, 12 January</p>
@@ -624,7 +674,7 @@
   (function () {
     const SPEED = 70;        // pixels per second while gliding
     const HOLD = 2200;       // ms to rest at each stop
-    const START_DELAY = 2000;   // a short look at the first screen, then glide
+    const START_DELAY = 8000;   // let the couple say their welcome lines first, then glide
     const btn = document.getElementById("play");
     const icons = {
       pause: '<svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>Pause',
@@ -745,8 +795,40 @@
         gate.classList.add("gone");
         window.beginShow();
         window.startPetals && window.startPetals();
+        window.startTalk && window.startTalk();
       }, reduced ? 0 : 2500);
     });
+  })();
+
+
+  // ---------- The couple "speaks": bubbles that type out an invitation ----------
+  (function () {
+    const el = document.getElementById("bubble");
+    const lines = [
+      ["groom", "Assalam-o-Alaikum!"],
+      ["bride", "Aap sab ko hamari shadi ki dawat hai 💐"],
+      ["groom", "Mehndi, Barat aur Walima mein zaroor aaiye ga!"],
+      ["bride", "آپ کا انتظار رہے گا ❤️", true]
+    ];
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    let started = false;
+    window.startTalk = async () => {
+      if (started) return; started = true;
+      await wait(2600);                       // right after the couple has stepped in
+      for (let i = 0; ; i = (i + 1) % lines.length) {
+        const [who, text, urdu] = lines[i];
+        el.className = "sm-bubble " + who + (urdu ? " is-ur" : "");
+        el.innerHTML = "";
+        const span = document.createElement("span"); if (urdu) span.className = "ur";
+        el.appendChild(span);
+        el.classList.add("show");
+        await wait(250);
+        for (const ch of Array.from(text)) { span.textContent += ch; await wait(urdu ? 70 : 42); }
+        await wait(1900);
+        el.classList.remove("show");
+        await wait(i === lines.length - 1 ? 3500 : 700);
+      }
+    };
   })();
 
   // ---------- Falling rose petals + gold glints ----------
