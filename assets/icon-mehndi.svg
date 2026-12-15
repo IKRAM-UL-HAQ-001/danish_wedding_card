@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M22 61 L21 47 C16 43 11 36 9 30 C8 27 11 25 13.5 27.5 L19 34 L19 14 C19 11 24 11 24 14 L24.5 30 L25 10 C25 7 30 7 30 10 L30.5 29 L31 11 C31 8 36 8 36 11 L36.5 30 L37 16 C37 13 42 13 42 16 L42 40 C42 48 40 54 40 61"/>
+<circle cx="31" cy="43" r="6"/><circle cx="31" cy="43" r="2.2" fill="#000"/><circle cx="40.5" cy="43.0" r="1" fill="#000" stroke="none"/><circle cx="39.2" cy="47.8" r="1" fill="#000" stroke="none"/><circle cx="35.8" cy="51.2" r="1" fill="#000" stroke="none"/><circle cx="31.0" cy="52.5" r="1" fill="#000" stroke="none"/><circle cx="26.2" cy="51.2" r="1" fill="#000" stroke="none"/><circle cx="22.8" cy="47.8" r="1" fill="#000" stroke="none"/><circle cx="21.5" cy="43.0" r="1" fill="#000" stroke="none"/><circle cx="22.8" cy="38.2" r="1" fill="#000" stroke="none"/><circle cx="26.2" cy="34.8" r="1" fill="#000" stroke="none"/><circle cx="31.0" cy="33.5" r="1" fill="#000" stroke="none"/><circle cx="35.8" cy="34.8" r="1" fill="#000" stroke="none"/><circle cx="39.2" cy="38.2" r="1" fill="#000" stroke="none"/>
+<path d="M19.5 19 h4 M25.5 15 h4 M31.5 16 h4 M37.5 21 h4"/>
+<path d="M21.5 56 h18.5"/><path d="M24 59 l2-2 2 2 2-2 2 2 2-2 2 2 2-2"/>
+</svg>
