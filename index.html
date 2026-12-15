@@ -57,6 +57,12 @@
     width: min(330px, 78%); aspect-ratio: 800 / 179; color: var(--brown);
     -webkit-mask: url(assets/bismillah-a.png) no-repeat center / 100% 100%; mask: url(assets/bismillah-a.png) no-repeat center / 100% 100%;
   }
+  .scene-main { position: relative; width: min(250px, 60%); margin: 6px auto 0; padding-top: 4px; }
+  .scene-main::before { content: ""; position: absolute; left: 50%; top: 16%; width: 112%; aspect-ratio: 1; translate: -50% 0;
+    border-radius: 50%; background: radial-gradient(circle, #fffaf8 0 55%, #fbe3e1 100%);
+    border: 1.5px solid var(--maroon); box-shadow: 0 0 0 5px rgba(255,255,255,.55), 0 0 0 6.5px rgba(184,138,62,.45), 0 14px 30px rgba(162,71,90,.14); }
+  .scene-main img { position: relative; display: block; width: 74%; margin: 0 auto; filter: drop-shadow(0 10px 10px rgba(90, 30, 40, .18)); }
+  body.opened .scene-main { animation: rise 1.1s cubic-bezier(.2,.7,.2,1) .5s forwards, bob 4s ease-in-out 2s infinite; }
   .kicker { font-family: "Cormorant Garamond", serif; text-transform: uppercase; letter-spacing: .34em;
             font-size: clamp(12px, 1.8vw, 15px); color: var(--gold); margin-top: 34px; }
   .couple { font-family: "Great Vibes", cursive; font-weight: 400; color: var(--brown);
@@ -168,7 +174,8 @@
   .mehndi .art i { -webkit-mask: url(assets/icon-mehndi.svg) center / contain no-repeat; mask: url(assets/icon-mehndi.svg) center / contain no-repeat; }
   .barat  .art i { -webkit-mask: url(assets/icon-sehra.svg)  center / contain no-repeat; mask: url(assets/icon-sehra.svg)  center / contain no-repeat; }
   .walima .art i { -webkit-mask: url(assets/icon-walima.svg) center / contain no-repeat; mask: url(assets/icon-walima.svg) center / contain no-repeat; }
-  .card .name { font-family: "Great Vibes", cursive; color: var(--c); font-size: 50px; line-height: 1.1; margin-top: 14px; }
+  .card .scene { display: block; height: 230px; width: auto; max-width: 88%; object-fit: contain; margin: 0 auto; filter: drop-shadow(0 8px 10px rgba(0,0,0,.08)); }
+  .card .name { font-family: "Great Vibes", cursive; color: var(--c); font-size: 50px; line-height: 1.1; margin-top: 4px; }
   .card .ur { color: var(--c); font-size: 20px; margin-top: -4px; }
   .card .when { font-family: "Cormorant Garamond", serif; font-size: 19px; letter-spacing: .12em; text-transform: uppercase; margin-top: 8px; }
   .card .times { margin: 12px auto 0; padding: 8px 14px; display: inline-block; border-radius: 999px; background: #fff; border: 1px dashed var(--c2); }
@@ -315,7 +322,7 @@
   /* Reveal on scroll */
   .reveal { opacity: 0; translate: 0 24px; transition: opacity .9s ease, translate .9s ease; }
   .reveal.in { opacity: 1; translate: 0 0; }
-  @media (prefers-reduced-motion: reduce) { .reveal, .rise { opacity: 1; translate: none; animation: none; } .dove, .spark, .scroll-hint::after, .mandala, .shimmer, .env-seal { animation: none; } .couple .nm { animation: none; opacity: 1; translate: none; } }
+  @media (prefers-reduced-motion: reduce) { .reveal, .rise { opacity: 1; translate: none; animation: none; } .dove, .spark, .scroll-hint::after, .mandala, .shimmer, .env-seal { animation: none; } .couple .nm, body.opened .scene-main { animation: none; opacity: 1; translate: none; } }
 
   @media (max-width: 1000px) {
     .peacock { width: 190px; right: -60px; }
@@ -327,6 +334,7 @@
     .map { height: 260px; }
     .countdown { padding: 18px 14px 12px; margin-top: 50px; }
     .card .name { font-size: 46px; }
+    .scene-main { width: 58%; }
     .vine { width: 90px; }
     .message p br { display: none; }
     .hero { min-height: 700px; min-height: max(100svh, 700px); padding: 104px 16px 80px; }
@@ -408,6 +416,7 @@
     <div class="hero-inner">
       <span class="mask bismillah rise" style="animation-delay:.2s" role="img" aria-label="Bismillah ir-Rahman ir-Rahim"></span>
       <p class="ur hero-ur rise" style="animation-delay:.4s">دعوتِ شادی</p>
+      <div class="scene-main rise" style="animation-delay:.5s"><img src="assets/couple-barat.png" alt="Illustration of the bride and groom"></div>
       <p class="kicker rise" style="animation-delay:.6s">Together with their families</p>
       <h1 class="couple">
         <span class="nm rise" style="animation-delay:.9s">Danish</span>
@@ -482,7 +491,7 @@
     <h2 class="script">The Celebrations</h2>
     <div class="events">
       <article class="card mehndi">
-        <div class="art"><i></i></div>
+        <img class="scene" src="assets/couple-mehndi.png" alt="Cartoon of the couple at the Mehndi" loading="lazy">
         <h3 class="name">Mehndi</h3>
         <p class="ur">مہندی</p>
         <p class="when">Saturday, 9 January</p>
@@ -490,7 +499,7 @@
         <p class="where">Crystal Grand Marquee<br>Bahawalpur</p>
       </article>
       <article class="card barat">
-        <div class="art"><i></i></div>
+        <img class="scene" src="assets/couple-barat.png" alt="Cartoon of the couple at the Barat" loading="lazy">
         <h3 class="name">Barat</h3>
         <p class="ur">بارات</p>
         <p class="when">Sunday, 10 January</p>
@@ -498,7 +507,7 @@
         <p class="where">Crystal Grand Marquee<br>Bahawalpur</p>
       </article>
       <article class="card walima">
-        <div class="art"><i></i></div>
+        <img class="scene" src="assets/couple-walima.png" alt="Cartoon of the couple at the Walima" loading="lazy">
         <h3 class="name">Walima</h3>
         <p class="ur">ولیمہ</p>
         <p class="when">Tuesday, 12 January</p>
@@ -579,7 +588,7 @@
   (function () {
     const SPEED = 70;        // pixels per second while gliding
     const HOLD = 2200;       // ms to rest at each stop
-    const START_DELAY = 4500;   // let the first screen animate in first
+    const START_DELAY = 2000;   // a short look at the first screen, then glide
     const btn = document.getElementById("play");
     const icons = {
       pause: '<svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>Pause',
@@ -647,7 +656,7 @@
     setBtn("pause");
     // Starts when the guest opens the invitation (see the cover screen below)
     window.beginShow = () => {
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) { setBtn("play"); return; }
+      // Always plays on its own, even when the phone has "reduce motion" switched on
       playing = true; setBtn("pause");
       timer = setTimeout(next, START_DELAY);
     };
